@@ -1,0 +1,12 @@
+{
+  "displayName": "Hakai — Adversarial Review Engine",
+  "category": "code-review",
+  "tags": [
+    "adversarial",
+    "security",
+    "process-validation",
+    "code-review",
+    "ci-artifact-review"
+  ],
+  "summary": "Three-pass adversarial review: erase assumptions, stress-test for exploits, deliver hardened synthesis. No hedging. No compliments. Flaws and fixes only."
+}

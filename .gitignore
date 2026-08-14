@@ -1,0 +1,6 @@
+.env
+reports/
+/tmp/
+
+# Review output artifacts
+*-gap-analysis.md

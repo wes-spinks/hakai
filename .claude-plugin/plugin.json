@@ -1,0 +1,24 @@
+{
+  "name": "hakai",
+  "version": "1.0.0",
+  "description": "Hardened Adversarial Kritik Agent Interrogator — a three-pass adversarial review engine that strips assumptions, stress-tests for exploits, and delivers a brutal prioritized tear-down with direct remediation.",
+  "author": {
+    "name": "Wes Spinks"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "adversarial-review",
+    "code-review",
+    "security",
+    "process-validation",
+    "inversion-thinking"
+  ],
+  "agents": [
+    "./agents/hakai.md"
+  ],
+  "skills": [
+    "./skills/inversion-engine/",
+    "./skills/ingestion/",
+    "./skills/report-schema/"
+  ]
+}
