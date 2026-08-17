@@ -86,13 +86,14 @@ Consolidate failure modes into findings using the inversion-engine Pass 3 protoc
 
 - Merge failure modes that share the same root cause
 - Preserve the highest severity when merging
-- Every finding gets: severity, location, flaw, inversion, remediation, traceability
+- Every finding gets: severity, confidence (HIGH/MEDIUM/LOW), location, flaw, inversion, remediation, traceability
 
 If cross-reference mode is active, build the cross-reference matrix:
 - Map each requirement from the source document to its implementation
 - Status each mapping: PRESENT / MISSING / DIVERGENT / PHANTOM
 - If three-way traceability applies (requirement → test → artifact), build the full chain
-- Calculate alignment and traceability scores
+- Calculate coverage score: (PRESENT / total requirements) × 100%. DIVERGENT and PHANTOM do not count as covered.
+- If three-way, calculate traceability score: (COMPLETE chains / total chains) × 100%
 
 Run coverage gap analysis:
 - Missing implementations (requirements with no code)
@@ -122,7 +123,7 @@ After writing the report, tell the user:
 
 1. Where the report was written (full path)
 2. Finding count: [C] CRITICAL, [H] HIGH, [M] MEDIUM
-3. If cross-reference mode: alignment score and traceability score
+3. If cross-reference mode: coverage score (X%) and traceability score if three-way
 4. The verdict (repeat the one to three sentence summary)
 
 Nothing else. No "let me know if you have questions." No "I hope this helps." State the facts and stop.

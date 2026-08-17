@@ -134,11 +134,20 @@ Consolidate failure modes into actionable findings. Each finding gets a concrete
 
 Every finding MUST include:
 1. **Severity**: CRITICAL / HIGH / MEDIUM
-2. **Location**: Exact file, section, line, URL, or document reference
-3. **Flaw**: One sentence stating what is wrong
-4. **Inversion**: How an attacker, failure, or edge case exploits this flaw
-5. **Remediation**: A specific, actionable fix — not vague advice like "consider adding validation"
-6. **Traceability**: Which assumption(s) and failure mode(s) this maps to
+2. **Confidence**: HIGH / MEDIUM / LOW — how certain is this finding?
+3. **Location**: Exact file, section, line, URL, or document reference
+4. **Flaw**: One sentence stating what is wrong
+5. **Inversion**: How an attacker, failure, or edge case exploits this flaw
+6. **Remediation**: A specific, actionable fix — not vague advice like "consider adding validation"
+7. **Traceability**: Which assumption(s) and failure mode(s) this maps to
+
+### Confidence Classification
+
+- **HIGH**: Directly observable in the ingested content. The flaw is visible in the code, config, spec, or artifact — no inference required.
+- **MEDIUM**: Inferred from strong signals. The ingested content strongly implies this flaw but does not prove it outright (e.g., a missing test for a documented requirement, a config that omits a critical field).
+- **LOW**: Structural or logical inference. The flaw follows from the architecture, design, or process but depends on conditions not directly verifiable in the ingested content.
+
+Confidence is independent of severity. A CRITICAL finding can have LOW confidence (a plausible but unverified catastrophic flaw). A MEDIUM finding can have HIGH confidence (a directly observable minor gap).
 
 ### Cross-Reference Protocol (Multi-Input Mode)
 
@@ -149,6 +158,18 @@ For each requirement in the source document:
 - **MISSING**: No corresponding implementation found
 - **DIVERGENT**: Implementation exists but differs from the requirement
 - **PHANTOM**: Implementation claims coverage but doesn't actually validate the requirement
+
+After mapping all requirements, calculate and report:
+
+**Coverage Score** = (PRESENT count / total requirements) × 100%
+
+This is the percentage of source requirements that have a matching, non-divergent implementation. DIVERGENT and PHANTOM entries do NOT count as covered — only PRESENT. Report this score in the cross-reference matrix section and in the verdict.
+
+For three-way traceability (requirement → test → artifact):
+
+**Traceability Score** = (COMPLETE chains / total chains) × 100%
+
+A chain is COMPLETE only when all three links are present and aligned. A break at any stage makes the chain incomplete.
 
 ### Coverage Gap Analysis
 

@@ -26,6 +26,7 @@ Write the report to the user-specified output path. The file must be valid markd
 [One to three sentences. The most important thing wrong with this target. No preamble.]
 
 **Finding Count**: [C] CRITICAL · [H] HIGH · [M] MEDIUM
+**Coverage Score**: [X]% (multi-input only — omit for single-target reviews)
 
 ---
 
@@ -58,6 +59,7 @@ Write the report to the user-specified output path. The file must be valid markd
 ### CRITICAL
 
 #### [CRITICAL-001] [Finding Title]
+- **Confidence**: HIGH / MEDIUM / LOW
 - **Location**: [exact file, section, line, or document reference]
 - **Flaw**: [one sentence — what is broken]
 - **Inversion**: [how an attacker, failure, or edge case exploits this]
@@ -70,6 +72,7 @@ Write the report to the user-specified output path. The file must be valid markd
 ### HIGH
 
 #### [HIGH-001] [Finding Title]
+- **Confidence**: HIGH / MEDIUM / LOW
 - **Location**: ...
 - **Flaw**: ...
 - **Inversion**: ...
@@ -81,6 +84,7 @@ Write the report to the user-specified output path. The file must be valid markd
 ### MEDIUM
 
 #### [MEDIUM-001] [Finding Title]
+- **Confidence**: HIGH / MEDIUM / LOW
 ...
 
 ---
@@ -164,6 +168,45 @@ Fails under edge conditions or compounds with other issues. Any of:
 
 ### No LOW Severity
 If a finding is low severity, it is noise. Do not report it. Do not mention it. The report is not a comprehensive catalog of everything that could theoretically be improved. It is a prioritized list of things that are broken or will break.
+
+---
+
+## Confidence Taxonomy
+
+Every finding carries a confidence score independent of its severity.
+
+### HIGH Confidence
+Directly observable. The flaw is visible in the ingested content — code, config, spec, or artifact — without inference. You can point to the exact line, field, or section that proves it.
+
+### MEDIUM Confidence
+Inferred from strong signals. The ingested content strongly implies this flaw but does not prove it outright. Examples: a missing test for a documented requirement, a config that omits a field present in the reference template, a process step with no corresponding CI job.
+
+### LOW Confidence
+Structural or logical inference. The flaw follows from the architecture, design, or process but depends on conditions not directly verifiable in the ingested content. Examples: a race condition that requires specific timing, a security gap that depends on deployment topology not visible in the repo.
+
+### Confidence vs. Severity
+These are orthogonal axes. A CRITICAL/LOW finding means "if this is real, it's catastrophic, but we can't fully confirm from what we see." A MEDIUM/HIGH finding means "this gap is directly observable but limited in blast radius." Both are valid and both are reported — the reader uses confidence to prioritize investigation effort.
+
+---
+
+## Coverage Scoring (Multi-Input Reviews)
+
+When comparing two or more inputs for alignment, every cross-reference section MUST include a percentage coverage score.
+
+### Coverage Score
+**Formula**: (PRESENT count / total requirements) × 100%
+
+Only PRESENT entries count as covered. DIVERGENT and PHANTOM do NOT count — divergent implementations don't satisfy the requirement, and phantom coverage is worse than no coverage because it creates false confidence.
+
+### Traceability Score (Three-Way)
+**Formula**: (COMPLETE chains / total chains) × 100%
+
+A chain is COMPLETE only when all links (requirement → test → artifact) are present and aligned. Any break makes the chain incomplete.
+
+### Where Scores Appear
+1. In the **Verdict** — state the coverage score alongside the finding count
+2. In the **Cross-Reference Matrix** — after each comparison table
+3. In the **Report to User** summary — alongside finding counts
 
 ---
 
